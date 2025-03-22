@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 // Note structure for the linked list
 struct Node {
@@ -11,28 +12,28 @@ struct Node {
 void insert(Node** head, int coef, int expo)
 {
 	Node* newNode = new Node;
-	newNode -> coefficient = coef;
-	newNode -> exponent = expo;
-	newNode -> next = (*head);
+	newNode->coefficient = coef;
+	newNode->exponent = expo;
+	newNode->next = (*head);
 	(*head) = newNode;
 }
-// b) Ham in mot da thuc len man hinh
+// b) Hàm in một đa thức lên màn hình
 // Function to print the polynomial	represented as linked list
 void print(Node* head)
 {
 	cout << "The polynomial is: ";
 	while (head != NULL)
 	{
-		if (head -> coefficient < 0)
+		if (head->coefficient < 0)
 		{
 			cout << "-" << abs(head->coefficient);
 		}
 		else 
 		{
-			cout << "+" << head -> coefficient;
+			cout << "+" << head->coefficient;
 		}
-		cout << "x" << head -> exponent;
-		head = head -> next;
+		cout << "x" << head->exponent;
+		head = head->next;
 	}
 	cout << endl;
 }
@@ -40,32 +41,33 @@ void print(Node* head)
 double evaluate(Node* head, double x)
 {
 	double result = 0;
-	while (head != null)
+	while (head != NULL)
 	{
-		result += haed -> coefficient * pow(x, head -> exponent);
-		head = head -> next;
+		result += head->coefficient * pow(x, head->exponent);
+		head = head->next;
 	}
+    return result;
 }
 // Function to insert a new node in after the node in the linked list
 Node* insertNext(Node* node, int coef, int expo)
 {
 	Node* newNode = new Node;
-	newNode -> coefficient = coef;
-	newNode -> exponent = expo;
-	newNode -> next = null;
-	if (node) node -> next = newNode;
+	newNode->coefficient = coef;
+	newNode->exponent = expo;
+	newNode->next = NULL;
+	if (node) node->next = newNode;
 	return newNode;
 } 
-// Ham cong hai da thuc
+// Hàm cộng hai đa thức
 // Function to add two polynimial represented as linked list 
-Node* add(Node* poly1, Node* ply2)
+Node* add(Node* poly1, Node* poly2)
 {
 	Node *result = NULL, *last = NULL, *temp;
 	while (poly1 && poly2)
 	{
-		if (poly1 -> exponent > poly2 -> exponent)
+		if (poly1->exponent > poly2->exponent)
 		{
-			last = insertNext(last, poly1 -> coefficient, poly1->coefficient, poly2->exponent);
+			last = insertNext(last, poly1->coefficient, poly2->exponent);
 			poly1 = poly1->next;
 		}
 		else if (poly2->exponent > poly1->exponent)
@@ -116,9 +118,9 @@ int main ()
 	print(poly2);
 	// Evaluating the first polynomial at x = 2
 	double x = 2;
-	cout << "The value of the first polynomial at x = " << x << " is ": << evaluate(poly1, x) << endl;
+	cout << "The value of the first polynomial at x = " << x << " is " << evaluate(poly1, x) << endl;
 	// Adding the two polynomials
-	Node* result = add(poly1, poly2)
+	Node* result = add(poly1, poly2);
 	
 	// Displaying the result
 	print(result);
