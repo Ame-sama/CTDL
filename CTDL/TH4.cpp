@@ -100,6 +100,78 @@ Node* add(Node* poly1, Node* poly2)
 	}
 	return result;
 }
+// e) Tính đạo hàm của đa thức
+Node* derivative(Node* poly)
+{
+	Node* result = NULL;
+	Node* last = NULL;
+	while (poly)
+	{
+		if (poly->exponent > 0)
+		{
+			last = insertNext(last, poly->coefficient * poly->exponent, poly->exponent - 1);
+		}
+		if (result == NULL)
+		{
+			result = last;
+		}
+		poly = poly->next;	
+	}
+	return result;
+}
+// Hàm kiểm tra một đa thức có chứa một số mũ không
+bool isContainExp(Node* head,int coef, int exp)
+{
+    while(head != nullptr)
+    {
+        if (head->exponent == exp)
+        {
+            head->coefficient += coef;
+            return true;
+        }
+        head = head->next;
+    }
+    return false;
+}
+
+void softExp(Node* res)
+{
+    while (res != nullptr)
+    {
+        
+        res = res->next;
+    }
+}
+// f) Nhân hai đa thức
+Node* multiply(Node* poly1, Node* poly2)
+{
+	Node* result = NULL;
+	Node* last = NULL;
+	while (poly1 != NULL)
+	{
+		Node* temp = poly2;
+		while (temp != NULL)
+		{
+			int rscoef = poly1->coefficient * temp->coefficient;
+			int rsexpo = poly1->exponent + temp->exponent;
+			if (rscoef != 0)
+			{
+				if (!isContainExp(result,rscoef , rsexpo))
+                {
+                    last = insertNext(last, rscoef, rsexpo);
+                }
+			}
+			if (!result)
+			{
+				result = last;
+			}
+			temp = temp->next;
+		}
+		poly1 = poly1->next;
+	}
+	return result;
+}
+
 int main ()
 {
 	// Creating the first polynomial
@@ -114,15 +186,13 @@ int main ()
 	insert(&poly2, -7, 2);
 	insert(&poly2, 2, 3);
 	// Print two polynomials
+	cout << "poly1: ";
 	print(poly1);
+	cout << "poly2: ";
 	print(poly2);
-	// Evaluating the first polynomial at x = 2
-	double x = 2;
-	cout << "The value of the first polynomial at x = " << x << " is " << evaluate(poly1, x) << endl;
-	// Adding the two polynomials
-	Node* result = add(poly1, poly2);
-	
-	// Displaying the result
-	print(result);
+	cout << "Dao ham da thuc p1: ";
+    print(derivative(poly1));
+    cout << "Phep nhan da thuc poly1 * poly2:";
+    print(multiply(poly1, poly2));
 	return 0;
 }
